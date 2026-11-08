@@ -3,7 +3,6 @@
 This project implements a pipeline to assemble, evaluate, and annotate the genome of the canine heartworm *Dirofilaria immitis* from public PacBio HiFi and Hi-C data.
 
 * **Student:** Areli Daniela González Sandoval
-* **Compute Server:** Linux cluster, UTK property. 
 * **Test:** 3 (option 4)
 
 ---
@@ -27,20 +26,7 @@ Supporting reference for karyotype and chromosome structure:
 
 --- 
 
-## 3. Data accessions
-| Item | Accession | Platform | Library | Reads | Bases | File size (gz) | Role |
-|---|---|---|---|---|---|---|---|
-| BioProject | [PRJNA1245491](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1245491) | – | – | – | – | – | Project (Univ. of Melbourne) |
-| BioSample | SAMN47757825 | – | – | – | – | – | Isolate JYD-34, Athens, GA, USA; from dog heart |
-| Long reads | [SRR32971245](https://www.ebi.ac.uk/ena/browser/view/SRR32971245) | PacBio Sequel IIe | WGS, HiFi (CCS) | 772,280 | 6,814,523,386 | 3.8 GB | Contig assembly |
-| Hi-C | [SRR32971244](https://www.ebi.ac.uk/ena/browser/view/SRR32971244) | Illumina NextSeq 2000 | Hi-C, paired-end | 201,265,978 pairs | 60,379,793,400 | 15.8 + 15.7 GB | Haplotype phasing |
-| Published assembly | [GCA_053925115.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053925115.1/) | – | – | – | 94,056,743 | – | Comparison baseline |
-| WGS project (GenBank) | [JBNNEG000000000.1](https://www.ncbi.nlm.nih.gov/nuccore/JBNNEG000000000.1) | PacBio | – | 84 sequences | – | – | Sequences JBNNEG010000001–084; chromosomes CM132908–CM132912 |
-
----
-
-## 4. Published genome statistics (comparison targets)
-Values from Campos et al. (2025), Table 1, unless stated otherwise.
+## 3. Table 1. Published genome statistics (Campos et al., 2025)
 
 | Metric | Published value |
 |---|---|
@@ -58,29 +44,9 @@ Values from Campos et al. (2025), Table 1, unless stated otherwise.
 | Mean exons per gene | 9.4 |
 | Assembly approach in paper | FALCON-Phase contigs + Phase Genomics Proximo Hi-C scaffolding |
 
-* * *
+---
 
-## 5. Pipeline overview
-The workflow follows the class *Genome Assembly* and *Genome Annotation* modules (EPP622 2026), adapted to a diploid nematode.
-
-The two read types are processed **independently** until the assembly step: the PacBio HiFi reads build the assembly graph, and the Hi-C read pairs are only used by hifiasm to assign heterozygous regions to haplotype 1 or haplotype 2.
-
-```mermaid
-flowchart TD
-    A["PacBio HiFi reads<br/>SRR32971245"] --> B["fastplong<br/>(Step 1)"]
-    C["Hi-C reads R1 + R2<br/>SRR32971244"] --> D["fastp<br/>(Step 1)"]
-    B --> E["hifiasm Hi-C mode<br/>(Step 2)"]
-    D --> E
-    E --> F["hap1 contigs"]
-    E --> G["hap2 contigs"]
-    F --> H["bbmap + compleasm nucleotide<br/>(Steps 3-4)"]
-    G --> H
-    F --> I["Helixer gene models<br/>(Step 5)"]
-    I --> J["gffread + compleasm protein<br/>(Step 6)"]
-    I --> K["AGAT statistics<br/>(Step 7)"]
-    H --> L["Nucleotide vs protein table<br/>(Step 7)"]
-    J --> L
-```
+## 4. Pipeline overview
 
 | Step | Wiki page | Tool (version) | Conda env | Script | Main output |
 |---|---|---|---|---|---|
@@ -94,17 +60,17 @@ flowchart TD
 | 7 | [[7. Results Summary and Comparison]] | AGAT (agat_sp_statistics.pl), awk | agat | `07_agat_summary.sh` | `results/07_summary/*.md` |
 | 8 | [[8. Reflection]] | – | – | – | – |
 
-* * *
+---
 
-## 6. Project directory structure
+## 5. Project directory structure
 ```
 /lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/
 ├── raw_data/                 # SRR32971245 (HiFi), SRR32971244_1/2 (Hi-C)
 ├── reference/                # published assembly GCA_053925115.1
 ├── databases/compleasm_mb/   # BUSCO nematoda_odb12 lineage for compleasm
 ├── containers/               # Helixer Apptainer image (.sif)
-├── scripts/                  # 00–07 Slurm scripts
-├── logs/                     # Slurm .out/.err files and software versions
+├── scripts/                  # 00–07 Code
+├── logs/                     # Slurm .out/.err
 └── results/
     ├── 01_fastplong/
     ├── 01_fastp_hic/
@@ -116,18 +82,15 @@ flowchart TD
     └── 07_summary/
 ```
 
-* * *
+---
 
-## 7. Computing environment
-* **Cluster:** ISAAC (UTK), Lustre project space `/lustre/isaac24/proj/UTK0505/agonza84/`
-* **Scheduler:** Slurm; account `ISAAC-UTK0505`; partition/QOS `short` (CPU jobs) and `campus-gpu` (Helixer, NVIDIA V100S)
-* **Conda environments** (activated with `eval "$(conda shell.bash hook)"` + `conda activate`, as in class):
+## 6. Computing environment
+* **Cluster:** Linux cluster, UTK property
+* **Conda environments** (previously created on Lab sessions during Module 3):
   * `assembly`: fastplong, fastp, bgzip, hifiasm, gfatools, bbmap
   * `annotation`: gffread, apptainer
-  * `compleasm`: compleasm (separate environment, as in class)
-  * `agat`: AGAT (installed separately, as recommended in class)
+  * `compleasm`: compleasm
+  * `agat`: AGAT 
 * **Container:** `helixer_v0.3.2_cuda_11.8.0-cudnn8.sif` from `quay.io/biocontainers/helixer-docker`
-* Exact versions were recorded in `logs/software_versions.txt` (see Step 0).
 
-* * *
-
+---
