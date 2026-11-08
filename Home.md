@@ -1,10 +1,3 @@
-# Genome assembly, evaluation, and annotation of Dirofilaria immitis
-
-## 1. Project rationale and organism profile
-[text](https://www.sciencedirect.com/science/article/pii/S0034528819303108?via%3Dihub)
-[text](https://www.journalofinfection.com/article/S0163-4453(25)00054-4/fulltext)
-
-
 # Test 3: Genome Assembly, Evaluation, and Annotation of *Dirofilaria immitis*
 
 This project implements a pipeline to assemble, evaluate, and annotate the genome of the canine heartworm *Dirofilaria immitis* from public PacBio HiFi and Hi-C data.
@@ -15,16 +8,14 @@ This project implements a pipeline to assemble, evaluate, and annotate the genom
 
 ---
 
-* * *
-
 ## 1. Organism and rationale
-*Dirofilaria immitis* is a filarial nematode transmitted by mosquitoes. Adult worms live in the pulmonary arteries and right heart of dogs and other canids, causing cardiopulmonary dirofilariasis (heartworm disease), and the parasite is occasionally zoonotic. Prevention relies almost entirely on macrocyclic lactones, and resistance to these drugs has been reported, which makes a well-annotated, chromosome-scale genome useful for locating resistance-associated variants and candidate drug targets.
+*Dirofilaria immitis* is a filarial nematode transmitted by mosquitoes. Adult worms resides in the pulmonary arteries and right heart of many domestic animals, especially dogs and cats, causing cardiopulmonary dirofilariasis (heartworm disease), and produce blood circulating microfilarie in dogs. Prevention relies almost entirely on macrocyclic lactones, and resistance to these drugs has been reported, which makes a well-annotated, chromosome-scale genome useful for locating resistance-associated variants and candidate drug targets (Anvari et al., 2020; Gandasegui et al. 2024).
 
 * **Ploidy:** diploid
 * **Karyotype:** 2n = 10 (Gandasegui et al. 2024)
-* **Genome size per haplotype:** ~94 Mb (well below the 300 Mb limit of the exam)
+* **Genome size per haplotype:** ~94 Mb
 
-* * *
+---
 
 ## 2. Reference publication
 **Campos, T. L., Korhonen, P. K., Young, N. D., Sumanam, S. B., Bullard, W., Harrington, J. M., Song, J., Chang, B. C. H., Marhöfer, R. J., Selzer, P. M., & Gasser, R. B. (2025).** Genome-Wide Inference of Essential Genes in *Dirofilaria immitis* Using Machine Learning. *International Journal of Molecular Sciences*, 26(20), 9923. https://doi.org/10.3390/ijms26209923
@@ -32,9 +23,9 @@ This project implements a pipeline to assemble, evaluate, and annotate the genom
 Supporting reference for karyotype and chromosome structure:
 **Gandasegui, J., et al. (2024).** Genome structure and population genomics of the canine heartworm *Dirofilaria immitis*. *International Journal for Parasitology*, 54(2), 89–98. PMID: 37652224.
 
-> **Data provenance note.** The Data Availability statement of Campos et al. (2025) lists BioProject PRJNA1246367, but in NCBI/ENA that accession belongs to *Ancylostoma duodenale* (same lab, University of Melbourne). The *D. immitis* data for this study are in **BioProject PRJNA1245491** (isolate JYD-34), and its assembly **GCA_053925115.1** has exactly the genome size reported in Table 1 of the paper (94,056,743 bp). Verified in ENA on 2026-11-06.
+> **Data provenance:** The *D. immitis* data for this study are in **BioProject PRJNA1245491** (isolate JYD-34), and its assembly **GCA_053925115.1**. The table  has exactly the genome size reported in Table 1 of the paper (94,056,743 bp). Verified in ENA on 2026-11-06.
 
-* * *
+--- 
 
 ## 3. Data accessions
 | Item | Accession | Platform | Library | Reads | Bases | File size (gz) | Role |
@@ -44,10 +35,9 @@ Supporting reference for karyotype and chromosome structure:
 | Long reads | [SRR32971245](https://www.ebi.ac.uk/ena/browser/view/SRR32971245) | PacBio Sequel IIe | WGS, HiFi (CCS) | 772,280 | 6,814,523,386 | 3.8 GB | Contig assembly |
 | Hi-C | [SRR32971244](https://www.ebi.ac.uk/ena/browser/view/SRR32971244) | Illumina NextSeq 2000 | Hi-C, paired-end | 201,265,978 pairs | 60,379,793,400 | 15.8 + 15.7 GB | Haplotype phasing |
 | Published assembly | [GCA_053925115.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053925115.1/) | – | – | – | 94,056,743 | – | Comparison baseline |
+| WGS project (GenBank) | [JBNNEG000000000.1](https://www.ncbi.nlm.nih.gov/nuccore/JBNNEG000000000.1) | PacBio | – | 84 sequences | – | – | Sequences JBNNEG010000001–084; chromosomes CM132908–CM132912 |
 
-Expected HiFi coverage: 6,814,523,386 bp / 94,056,743 bp ≈ **72× total (~36× per haplotype)**.
-
-* * *
+---
 
 ## 4. Published genome statistics (comparison targets)
 Values from Campos et al. (2025), Table 1, unless stated otherwise.
