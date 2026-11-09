@@ -44,6 +44,15 @@ Supporting reference for karyotype and chromosome structure:
 | Mean exons per gene | 9.4 |
 | Assembly approach in paper | FALCON-Phase contigs + Phase Genomics Proximo Hi-C scaffolding |
 
+| Item | Accession | Platform | Library | Reads | Bases | File size (gz) | Role |
+|---|---|---|---|---|---|---|---|
+| BioProject | [PRJNA1245491](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1245491) | – | – | – | – | – | Project (Univ. of Melbourne) |
+| BioSample | SAMN47757825 | – | – | – | – | – | Isolate JYD-34, Athens, GA, USA; from dog heart |
+| Long reads | [SRR32971245](https://www.ebi.ac.uk/ena/browser/view/SRR32971245) | PacBio Sequel IIe | WGS, HiFi (CCS) | 772,280 | 6,814,523,386 | 3.8 GB | Contig assembly |
+| Hi-C | [SRR32971244](https://www.ebi.ac.uk/ena/browser/view/SRR32971244) | Illumina NextSeq 2000 | Hi-C, paired-end | 201,265,978 pairs | 60,379,793,400 | 15.8 + 15.7 GB | Haplotype phasing |
+| Published assembly | [GCA_053925115.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_053925115.1/) | – | – | – | 94,056,743 | – | Comparison baseline |
+| WGS project (GenBank) | [JBNNEG000000000.1](https://www.ncbi.nlm.nih.gov/nuccore/JBNNEG000000000.1) | PacBio | – | 84 sequences | – | – | Sequences JBNNEG010000001–084; chromosomes CM132908–CM132912 |
+
 ---
 
 ## 4. Pipeline overview
