@@ -49,6 +49,27 @@ Supporting reference for karyotype and chromosome structure:
 | Gene prediction (paper) | BRAKER3 with RNA-seq evidence; BUSCO v5.1.2 |
 | Genome size estimate (paper, GenomeScope, k = 21) | ~80.3 Mb; heterozygosity 0.537%; k-mer coverage ~29.7x |
 
+### Published chromosomes (from the reference FASTA; names from the paper, Figure 3)
+```bash
+cd /lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/reference
+grep -c ">" dirofilaria_reference_GCA_053925115.1.fna                              # 84 sequences
+grep ">" dirofilaria_reference_GCA_053925115.1.fna | grep -c "chromosome"          # 5 chromosomes
+grep ">" dirofilaria_reference_GCA_053925115.1.fna | grep -c "debris"              # 59 unplaced "debris" pieces
+awk '/^>/{if(name) print name"\t"len; name=$1" "$7; len=0; next} {len+=length($0)} END{print name"\t"len}' \
+  dirofilaria_reference_GCA_053925115.1.fna | head -n 5                            # chromosome lengths
+```
+
+| GenBank accession | Chromosome | Paper scaffold name | Length (bp) |
+|---|---|---|---|
+| CM132908.1 | I | PGA_scaffold2 (19 contigs) | 17,113,741 |
+| CM132909.1 | II | PGA_scaffold4 (18 contigs) | 15,025,590 |
+| CM132910.1 | III | PGA_scaffold3 (11 contigs) | 15,667,105 |
+| CM132911.1 | IV | PGA_scaffold5 (7 contigs) | 15,145,155 |
+| CM132912.1 | **X** | PGA_scaffold1 (18 contigs) | 27,526,700 |
+
+The five chromosomes total 90,478,291 bp (96.2% of the assembly). The X is the largest chromosome, and the paper reports structural differences in the X compared with a previously published assembly.
+
+
 ## Table 2. Data accesions
 | Item | Accession | Platform | Library | Reads | Bases | File size (gz) | Role |
 |---|---|---|---|---|---|---|---|
