@@ -42,7 +42,12 @@ Supporting reference for karyotype and chromosome structure:
 | Protein-coding genes | 11,852 (14,247 transcripts/isoforms) |
 | Mean gene length | 4,447 bp |
 | Mean exons per gene | 9.4 |
-| Assembly approach in paper | FALCON-Phase contigs + Phase Genomics Proximo Hi-C scaffolding |
+| Assembly method (paper, Section 4.2) | FALCON-Phase contigs and phasing → Hi-C scaffolding with the Phase Genomics Proximo platform (~20,000 runs) → manual curation in Juicebox → second FALCON-Phase run at scaffold level |
+| Assembly metadata (GenBank [JBNNEG000000000.1](https://www.ncbi.nlm.nih.gov/nuccore/JBNNEG000000000.1)) | "Canu v2.2", 72x PacBio, assembly date 2022 (assembler name disagrees with the paper; sequence names such as `000000F_1___fragment_10___debris` match the FALCON-Phase + Juicebox workflow described in the paper) |
+| Hi-C library (paper) | Proximo Hi-C 4.0 kit; restriction enzymes DpnII, DdeI, HinfI and MseI; Illumina NovaSeq, >302 M read pairs per sample |
+| Repeats (paper) | 9.7%, RepeatModeler v2.0.4 + RepeatMasker v4.1.5 |
+| Gene prediction (paper) | BRAKER3 with RNA-seq evidence; BUSCO v5.1.2 |
+| Genome size estimate (paper, GenomeScope, k = 21) | ~80.3 Mb; heterozygosity 0.537%; k-mer coverage ~29.7x |
 
 ## Table 2. Data accesions
 | Item | Accession | Platform | Library | Reads | Bases | File size (gz) | Role |
