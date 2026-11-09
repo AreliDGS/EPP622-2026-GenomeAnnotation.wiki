@@ -22,11 +22,11 @@ This project implements a pipeline to assemble, evaluate, and annotate the genom
 Supporting reference for karyotype and chromosome structure:
 **Gandasegui, J., et al. (2024).** Genome structure and population genomics of the canine heartworm *Dirofilaria immitis*. *International Journal for Parasitology*, 54(2), 89–98. PMID: 37652224.
 
-> **Data provenance:** The *D. immitis* data for this study are in **BioProject PRJNA1245491** (isolate JYD-34), and its assembly **GCA_053925115.1**. The table  has exactly the genome size reported in Table 1 of the paper (94,056,743 bp). Verified in ENA on 2026-11-06.
+> **Data provenance:** The *D. immitis* data for this study are in **BioProject PRJNA1245491** (isolate JYD-34), and its assembly **GCA_053925115.1**.  Table 1 summarizes the published genome metrics (Campos et al., 2025), matching the assembly size (94,056,743 bp) verified in ENA on 2026-11-06. The GenBank WGS record of this assembly (JBNNEG000000000.1; isolate JYD-34, BioProject PRJNA1245491, BioSample SAMN47757825; submitted by P. K. Korhonen and T. L. Campos, University of Melbourne) reports 72x PacBio coverage, which matches the coverage calculated here from SRR32971245 (6,814,523,386 bp / 94,056,743 bp = 72.5x), indicating that the downloaded HiFi run is the data behind the published assembly. A complete summary of all sequencing runs, reference assemblies, and database accessions used in this study is provided in Table 2.
 
 --- 
 
-## 3. Table 1. Published genome statistics (Campos et al., 2025)
+## Table 1. Published genome statistics (Campos et al., 2025)
 
 | Metric | Published value |
 |---|---|
@@ -44,6 +44,7 @@ Supporting reference for karyotype and chromosome structure:
 | Mean exons per gene | 9.4 |
 | Assembly approach in paper | FALCON-Phase contigs + Phase Genomics Proximo Hi-C scaffolding |
 
+## Table 2. Data accesions
 | Item | Accession | Platform | Library | Reads | Bases | File size (gz) | Role |
 |---|---|---|---|---|---|---|---|
 | BioProject | [PRJNA1245491](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1245491) | – | – | – | – | – | Project (Univ. of Melbourne) |
@@ -55,7 +56,7 @@ Supporting reference for karyotype and chromosome structure:
 
 ---
 
-## 4. Pipeline overview
+## 3. Pipeline overview
 
 | Step | Wiki page | Tool (version) | Conda env | Script | Main output |
 |---|---|---|---|---|---|
@@ -71,7 +72,7 @@ Supporting reference for karyotype and chromosome structure:
 
 ---
 
-## 5. Project directory structure
+## 4. Project directory structure
 ```
 /lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/
 ├── raw_data/                 # SRR32971245 (HiFi), SRR32971244_1/2 (Hi-C)
@@ -93,7 +94,7 @@ Supporting reference for karyotype and chromosome structure:
 
 ---
 
-## 6. Computing environment
+## 5. Computing environment
 * **Cluster:** Linux cluster, UTK property
 * **Conda environments** (previously created on Lab sessions during Module 3):
   * `assembly`: fastplong, fastp, bgzip, hifiasm, gfatools, bbmap
