@@ -9,17 +9,15 @@ This project implements a pipeline to assemble, evaluate, and annotate the genom
 
 ## 1. Organism and rationale
 *Dirofilaria immitis* is a filarial nematode transmitted by mosquitoes. Adult worms resides in the pulmonary arteries and right heart of many domestic animals, especially dogs and cats, causing cardiopulmonary dirofilariasis (heartworm disease), and produce blood circulating microfilarie in dogs (Figure 1). Prevention relies almost entirely on macrocyclic lactones, and resistance to these drugs has been reported, which makes a well-annotated, chromosome-scale genome useful for locating resistance-associated variants and candidate drug targets (Anvari et al., 2020; Gandasegui et al. 2024).
-<img width="3160" height="1969" alt="gr1" src="https://github.com/user-attachments/assets/ae6a7b79-2b07-44b8-914e-5128d542cb41" />
+
 
 * **Ploidy:** diploid
 * **Karyotype:** 2n = 10 (Gandasegui et al. 2024)
 * **Genome size per haplotype:** ~94 Mb
 
-![Life cycle of Dirofilaria immitis](<img width="3160" height="1969" alt="gr1" src="https://github.com/user-attachments/assets/3014ff50-af7b-458e-9c92-98d267061931" />)
-
+<img width="3160" height="1969" alt="gr1" src="https://github.com/user-attachments/assets/ae6a7b79-2b07-44b8-914e-5128d542cb41" />
 **Figure 1.** Life cycle of *Dirofilaria immitis*.
 
-![alt](url)
 ---
 
 ## 2. Reference publication
