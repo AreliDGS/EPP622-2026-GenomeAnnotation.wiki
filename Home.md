@@ -14,10 +14,10 @@ This project implements a pipeline to assemble, evaluate, and annotate the genom
 * **Karyotype:** 2n = 10 (Gandasegui et al. 2024)
 * **Genome size per haplotype:** ~94 Mb
 
-<img width="3160" height="1969" alt="gr1" src="https://github.com/user-attachments/assets/0547e298-5526-42e3-9766-6a50b81a348e" />
+![Life cycle of Dirofilaria immitis](https://github.com)
 
+**Figure 1.** Life cycle of *Dirofilaria immitis*.
 
-Figure 1. Life cycle of *Dirofilaria immitis*
 
 ---
 
