@@ -16,6 +16,7 @@ This project implements a pipeline to assemble, evaluate, and annotate the genom
 * **Genome size per haplotype:** ~94 Mb
 
 <img width="3160" height="1969" alt="gr1" src="https://github.com/user-attachments/assets/ae6a7b79-2b07-44b8-914e-5128d542cb41" />
+
 **Figure 1.** Life cycle of *Dirofilaria immitis*.
 
 ---
