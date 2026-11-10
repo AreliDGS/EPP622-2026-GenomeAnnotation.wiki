@@ -86,15 +86,11 @@ The five chromosomes total 90,478,291 bp (96.2% of the assembly). The X is the l
 
 | Step | Wiki page | Tool (version) | Conda env | Script | Main output |
 |---|---|---|---|---|---|
-| 0 | [[0. Environment Setup and Data Download]] | wget, md5sum, apptainer | annotation | `00_download_data.sh` | `raw_data/*.fastq.gz`, `reference/*.fna` |
-| 1 | [[1. Read Trimming (fastplong and fastp)]] | fastplong (v0.7.1), fastp | assembly | `01_fastplong.sh`, `01_fastp_hic.sh` | `results/01_fastplong/`, `results/01_fastp_hic/` |
-| 2 | [[2. Genome Assembly (hifiasm Hi-C mode)]] | hifiasm (v0.25.0), gfatools | assembly | `02_hifiasm.sh` | `results/02_assembly/*.hic.hap{1,2}.p_ctg.fasta` |
-| 3 | [[3. Contiguity Statistics (bbmap)]] | bbmap stats.sh (v40.05) | assembly | `03_bbmap_stats.sh` | `results/03_bbmap_stats/*.stats.txt` |
-| 4 | [[4. Assembly Completeness (compleasm nucleotide)]] | compleasm (v0.2.10), nematoda_odb12 | compleasm | `04_compleasm_nt.sh` | `results/04_compleasm_nt/*.COMPLEASM/summary.txt` |
-| 5 | [[5. Gene Annotation (Helixer)]] | Helixer (v0.3.2, Apptainer, GPU) | annotation | `05_helixer.sh` | `results/05_helixer/*.hap1.p_ctg.gff3` |
-| 6 | [[6. Protein Completeness (compleasm protein)]] | gffread (v0.12.9), compleasm (v0.2.10) | annotation, compleasm | `06_compleasm_protein.sh` | `results/06_compleasm_protein/*.PROTEINS.COMPLEASM/summary.txt` |
-| 7 | [[7. Results Summary and Comparison]] | AGAT (agat_sp_statistics.pl), awk | agat | `07_agat_summary.sh` | `results/07_summary/*.md` |
-| 8 | [[8. Reflection]] | – | – | – | – |
+| 0 | [[0. Environment Setup and Data Download]] | wget, md5sum, compleasm download, apptainer (v1.5.4) | – (`dtn1`), annotation, compleasm | `00_download_data.sh`, `00b_prepare_databases.sh` | `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/raw_data/`, `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/reference/`, `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/databases/compleasm_mb/`, `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/containers/` |
+| 1 | [[1. Read Trimming (fastplong and fastp)]] | fastplong (v0.7.1), fastp (v1.4.0), MultiQC (v1.35) | assembly, snps | `01_fastplong.sh`, `01_fastp_hic.sh` | `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/results/01_fastplong/`, `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/results/01_fastp_hic/`, `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/results/01_multiqc/` |
+| 2 | [[2. Genome Assembly (hifiasm Hi-C mode)]] | hifiasm (v0.25.0), gfatools (v0.4-r214) | assembly | `02_hifiasm.sh` | `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/results/02_assembly/dirofilaria_hic_asm.hic.hap{1,2}.p_ctg.fasta` |
+| 3 | [[3. Contiguity Statistics (bbmap)]] | bbmap stats.sh (v40.05) | assembly | `03_bbmap_stats.sh` | `/lustre/isaac24/proj/UTK0505/agonza84/EPP622-2026-GenomeAnnotation/results/03_bbmap_stats/` |
+| 4 | [[4. Assembly Completeness (compleasm nucleotide)]] | compleasm (v0.2.10), nematoda_odb12 | co
 
 ---
 
