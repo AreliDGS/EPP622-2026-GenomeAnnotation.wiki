@@ -19,7 +19,6 @@ This project implements a pipeline to assemble, evaluate, and annotate the genom
 ## 2. Reference publication
 **Campos, T. L., Korhonen, P. K., Young, N. D., Sumanam, S. B., Bullard, W., Harrington, J. M., Song, J., Chang, B. C. H., Marhöfer, R. J., Selzer, P. M., & Gasser, R. B. (2025).** Genome-Wide Inference of Essential Genes in *Dirofilaria immitis* Using Machine Learning. *International Journal of Molecular Sciences*, 26(20), 9923. https://doi.org/10.3390/ijms26209923
 
-Supporting reference for karyotype and chromosome structure:
 **Gandasegui, J., et al. (2024).** Genome structure and population genomics of the canine heartworm *Dirofilaria immitis*. *International Journal for Parasitology*, 54(2), 89–98. PMID: 37652224.
 
 > **Data provenance:** The *D. immitis* data for this study are in **BioProject PRJNA1245491** (isolate JYD-34), and its assembly **GCA_053925115.1**.  Table 1 summarizes the published genome metrics (Campos et al., 2025), matching the assembly size (94,056,743 bp) verified in ENA on 2026-11-06. The GenBank WGS record of this assembly (JBNNEG000000000.1; isolate JYD-34, BioProject PRJNA1245491, BioSample SAMN47757825; submitted by P. K. Korhonen and T. L. Campos, University of Melbourne) reports 72x PacBio coverage, which matches the coverage calculated here from SRR32971245 (6,814,523,386 bp / 94,056,743 bp = 72.5x), indicating that the downloaded HiFi run is the data behind the published assembly. A complete summary of all sequencing runs, reference assemblies, and database accessions used in this study is provided in Table 2.
@@ -33,7 +32,7 @@ Supporting reference for karyotype and chromosome structure:
 | Assembly size | 94,056,743 bp |
 | Number of scaffolds | 84 |
 | Scaffold N50 (L50) | 15,667,105 bp (3) |
-| Chromosome-scale scaffolds | 5 (X + autosomes I–IV) |
+| Chromosome-scale scaffolds | 5 (autosomes I–IV + X) |
 | GC content | 27.8% |
 | Repeat content | 9.7% |
 | Ploidy / heterozygosity | Diploid; ~0.6% |
